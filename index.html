@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Technik Pojazdów Samochodowych — interaktywna wersja</title>
+
+  <style>
+    /* ========== PRELOADER ========== */
+    #loader {
+      position: fixed;
+      inset: 0;
+      background-color: #0f172a;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 100000;
+    }
+    #loader div {
+      border: 6px solid #e5e7eb;
+      border-top: 6px solid #f97316;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ========== PODSTAWY ========== */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      margin: 0;
+      background: #f1f5f9;
+      color: #020617;
+      scroll-behavior: smooth;
+    }
+    .dark-mode {
+      background-color: #0f172a;
+      color: #e5e7eb;
+    }
+
+    header {
+      background: #1e3a8a;
+      color: white;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    nav {
+      background: #1e40af;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      margin: 0;
+      padding: 10px 0;
+      flex-wrap: wrap;
+    }
+    nav li { margin: 0 15px; }
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      position: relative;
+    }
+    nav a:hover,
+    nav a.active {
+      color: #f97316;
+    }
+    nav a.active::after {
+      content: "";
+      position: absolute;
+      bottom: -6px;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: #f97316;
+      border-radius: 2px;
+    }
+
+    #theme-toggle {
+      margin-top: 15px;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #f97316;
+      color: white;
+      font-size: 1em;
+    }
+
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 30px 20px;
+    }
+
+    section {
+      margin-bottom: 60px;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.8s;
+    }
+    section.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .special-info {
+      background: #ffedd5;
+      border-left: 6px solid #f97316;
+      padding: 20px;
+      margin-top: 20px;
+      font-weight: bold;
+    }
+    .dark-mode .special-info {
+      background: #1e293b;
+      color: #fed7aa;
+    }
+
+    /* ========== GALERIA ========== */
+    .image-section img {
+      width: 100%;
+      max-width: 300px;
+      margin: 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(0,0,0,.3);
+    }
+    .image-section img:hover {
+      transform: scale(1.05);
+    }
+
+    /* ========== SLIDER ========== */
+    .slider {
+      overflow: hidden;
+      max-width: 800px;
+      margin: auto;
+    }
+    .slides {
+      display: flex;
+      transition: transform .6s ease;
+    }
+    .slide { min-width: 100%; }
+    .slide img { width: 100%; }
+
+    .slider-nav {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 10px;
+    }
+    .slider-nav button {
+      background: #f97316;
+      border: none;
+      color: white;
+      font-size: 1.5em;
+      cursor: pointer;
+      padding: 5px 12px;
+    }
+
+    /* ========== FORMULARZ ========== */
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    input, textarea {
+      padding: 10px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      border: 1px solid #cbd5f5;
+    }
+    input[type="submit"] {
+      background: #f97316;
+      color: white;
+      border: none;
+      cursor: pointer;
+      font-size: 1.1em;
+    }
+
+    /* ========== SCROLL TOP ========== */
+    #scrollTopBtn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background: #f97316;
+      color: white;
+      border: none;
+      padding: 15px;
+      border-radius: 50%;
+      display: none;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      background: #020617;
+      color: white;
+    }
+  </style>
+</head>
+
+<body>
+
+<div id="loader"><div></div></div>
+
+<header>
+  <h1>Technik Pojazdów Samochodowych</h1>
+  <p>Zawód przyszłości w świecie motoryzacji</p>
+  <button id="theme-toggle">🌙 Tryb ciemny</button>
+</header>
+
+<nav>
+  <ul>
+    <li><a href="#start" class="nav-link active">Start</a></li>
+    <li><a href="#galeria" class="nav-link">Galeria</a></li>
+    <li><a href="#omnie" class="nav-link">O mnie</a></li>
+    <li><a href="#kontakt" class="nav-link">Kontakt</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<section id="start">
+  <h2>Na czym polega praca technika?</h2>
+  <p>
+    Technik pojazdów samochodowych zajmuje się diagnostyką, naprawą
+    i obsługą nowoczesnych pojazdów.
+  </p>
+  <aside class="special-info">
+    🔧 Ciekawostka: Nowoczesne auta mają ponad 30 komputerów pokładowych!
+  </aside>
+</section>
+
+<section id="galeria">
+  <h2>Galeria</h2>
+  <div class="image-section">
+    <img src="https://fleet.com.pl/images/1140x758/filemanager/photos/uploads/galleries/49848/Golf_mk7.jpg">
+    <img src="https://iconicmotors.pl/data/uploads/article-thumb/jeep-wrangler-rubicon-x-3d-16x9.jpg">
+  </div>
+</section>
+
+<section id="omnie">
+  <h2>O mnie</h2>
+  <p>
+    Nazywam się <strong>Misza Samofalow</strong>.  
+    Interesuję się motoryzacją, elektroniką i nowoczesnymi technologiami pojazdów.
+  </p>
+</section>
+
+<section id="kontakt">
+  <h2>Kontakt</h2>
+  <form>
+    <input type="text" placeholder="Imię">
+    <input type="email" placeholder="Email">
+    <textarea placeholder="Wiadomość"></textarea>
+    <input type="submit" value="Wyślij">
+  </form>
+</section>
+
+<div class="author">
+  Stronę przygotował: <strong>Misza Samofalow</strong>
+</div>
+
+</main>
+
+<footer>
+  &copy; 2025 Misza Samofalow
+</footer>
+
+<button id="scrollTopBtn">↑</button>
+
+<script>
+  window.addEventListener("load", () => {
+    document.getElementById("loader").style.display = "none";
+  });
+
+  const toggle = document.getElementById("theme-toggle");
+  toggle.onclick = () => {
+    document.body.classList.toggle("dark-mode");
+    toggle.textContent = document.body.classList.contains("dark-mode")
+      ? "☀️ Tryb jasny"
+      : "🌙 Tryb ciemny";
+  };
+
+  const sections = document.querySelectorAll("section");
+  window.addEventListener("scroll", () => {
+    sections.forEach(s => {
+      if (s.getBoundingClientRect().top < window.innerHeight - 100) {
+        s.classList.add("visible");
+      }
+    });
+  });
+
+  const topBtn = document.getElementById("scrollTopBtn");
+  window.addEventListener("scroll", () => {
+    topBtn.style.display = window.scrollY > 300 ? "block" : "none";
+  });
+  topBtn.onclick = () => window.scrollTo({top:0,behavior:"smooth"});
+</script>
+
+</body>
+</html>
